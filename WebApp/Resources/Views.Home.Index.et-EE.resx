@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Structured coaching for competitive games" xml:space="preserve"><value>Struktureeritud juhendamine võistlusmängudele</value></data>
+  <data name="Track lessons, tasks, gameplay reviews, ranks, and coach conversations from one place." xml:space="preserve"><value>Jälgi tunde, ülesandeid, mänguülevaateid, ränke ja vestlusi ühest kohast.</value></data>
+  <data name="Open coaching" xml:space="preserve"><value>Ava juhendamine</value></data>
+  <data name="Sign in" xml:space="preserve"><value>Logi sisse</value></data>
+  <data name="Active programs" xml:space="preserve"><value>Aktiivsed programmid</value></data>
+  <data name="Open tasks" xml:space="preserve"><value>Avatud ülesanded</value></data>
+  <data name="Reviews" xml:space="preserve"><value>Ülevaated</value></data>
+  <data name="Recent coach messages" xml:space="preserve"><value>Viimased treeneri sõnumid</value></data>
+  <data name="Development users" xml:space="preserve"><value>Arenduse kasutajad</value></data>
+</root>

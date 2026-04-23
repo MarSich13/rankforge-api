@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RankForge Client</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>RankForge Client</h1>
+      <form id="login-form">
+        <input id="api-url" value="http://localhost:8080" aria-label="API URL">
+        <input id="email" value="student@rankforge.local" aria-label="Email">
+        <input id="password" value="Pass.123" type="password" aria-label="Password">
+        <button type="submit">Login</button>
+        <button id="logout" type="button">Logout</button>
+      </form>
+    </section>
+    <section class="grid">
+      <article class="panel">
+        <h2>Games</h2>
+        <button data-load="games">Load</button>
+        <pre id="games"></pre>
+      </article>
+      <article class="panel">
+        <h2>Tasks</h2>
+        <button data-load="tasks">Load</button>
+        <pre id="tasks"></pre>
+      </article>
+      <article class="panel">
+        <h2>Gameplay submissions</h2>
+        <button data-load="submissions">Load</button>
+        <pre id="submissions"></pre>
+      </article>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+@model WebApp.ViewModels.AdminGameViewModel
+
+<section class="admin-shell narrow">
+    <header>
+        <p class="eyebrow">Admin</p>
+        <h1>Add game</h1>
+    </header>
+    <form asp-action="Create" method="post">
+        <label asp-for="Slug"></label>
+        <input asp-for="Slug" class="form-control" />
+        <span asp-validation-for="Slug" class="text-danger"></span>
+        <label asp-for="NameEn"></label>
+        <input asp-for="NameEn" class="form-control" />
+        <label asp-for="NameEt"></label>
+        <input asp-for="NameEt" class="form-control" />
+        <button class="btn btn-primary" type="submit">Create</button>
+    </form>
+</section>

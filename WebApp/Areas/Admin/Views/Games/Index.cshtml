@@ -1,0 +1,20 @@
+@model IReadOnlyList<WebApp.ViewModels.AdminGameViewModel>
+
+<section class="admin-shell">
+    <header>
+        <p class="eyebrow">Admin</p>
+        <h1>Games</h1>
+        <a class="btn btn-primary" asp-action="Create">Add game</a>
+    </header>
+    <table class="table">
+        <thead>
+        <tr><th>Slug</th><th>English</th><th>Estonian</th><th>Programs</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var game in Model)
+        {
+            <tr><td>@game.Slug</td><td>@game.NameEn</td><td>@game.NameEt</td><td>@game.ProgramCount</td></tr>
+        }
+        </tbody>
+    </table>
+</section>

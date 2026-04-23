@@ -1,0 +1,28 @@
+@model IReadOnlyList<App.DTO.v1.TrainingTaskDto>
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+
+<section class="content-panel">
+    <h1>@Localizer["Coaching tasks"]</h1>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>@Localizer["Task"]</th>
+            <th>@Localizer["Due"]</th>
+            <th>@Localizer["Submissions"]</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var task in Model)
+        {
+            <tr>
+                <td>
+                    <strong>@task.Title</strong>
+                    <p>@task.Instructions</p>
+                </td>
+                <td>@task.DueAtUtc?.ToLocalTime().ToString("g")</td>
+                <td>@task.SubmissionCount</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>

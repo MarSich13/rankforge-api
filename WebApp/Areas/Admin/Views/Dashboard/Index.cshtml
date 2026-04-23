@@ -1,0 +1,15 @@
+@model WebApp.ViewModels.AdminDashboardViewModel
+
+<section class="admin-shell">
+    <header>
+        <p class="eyebrow">Admin</p>
+        <h1>RankForge operations</h1>
+        <a class="btn btn-outline-primary" asp-area="Admin" asp-controller="Games" asp-action="Index">Manage games</a>
+    </header>
+    <div class="metric-grid">
+        <article><strong>@Model.Users</strong><span>Users</span></article>
+        <article><strong>@Model.Games</strong><span>Games</span></article>
+        <article><strong>@Model.Programs</strong><span>Programs</span></article>
+        <article><strong>@Model.ActiveEnrollments</strong><span>Active enrollments</span></article>
+    </div>
+</section>

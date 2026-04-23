@@ -1,0 +1,31 @@
+stages:
+  - build
+  - test
+  - docker
+
+variables:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+
+build:
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  stage: build
+  script:
+    - dotnet restore RankForge.sln
+    - dotnet build RankForge.sln --configuration Release --no-restore
+
+test:
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  stage: test
+  script:
+    - dotnet test RankForge.sln --configuration Release --no-build
+  allow_failure: true
+
+docker-build:
+  image: docker:27
+  stage: docker
+  services:
+    - docker:27-dind
+  script:
+    - docker build -t "$CI_REGISTRY_IMAGE/api:$CI_COMMIT_SHORT_SHA" .
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'

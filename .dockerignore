@@ -1,0 +1,7 @@
+**/bin
+**/obj
+.git
+.idea
+.dotnet_home
+rankforge.db
+ClientApp/node_modules

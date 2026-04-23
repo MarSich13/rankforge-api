@@ -1,0 +1,43 @@
+@model WebApp.ViewModels.HomeDashboardViewModel
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+
+<section class="hero-band">
+    <div>
+        <p class="eyebrow">RankForge</p>
+        <h1>@Localizer["Structured coaching for competitive games"]</h1>
+        <p>@Localizer["Track lessons, tasks, gameplay reviews, ranks, and coach conversations from one place."]</p>
+    </div>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a class="btn btn-primary" asp-controller="Coaching" asp-action="Index">@Localizer["Open coaching"]</a>
+    }
+    else
+    {
+        <a class="btn btn-primary" asp-controller="Account" asp-action="Login">@Localizer["Sign in"]</a>
+    }
+</section>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <section class="metric-grid">
+        <article><strong>@Model.ActivePrograms</strong><span>@Localizer["Active programs"]</span></article>
+        <article><strong>@Model.OpenTasks</strong><span>@Localizer["Open tasks"]</span></article>
+        <article><strong>@Model.GameplayReviews</strong><span>@Localizer["Reviews"]</span></article>
+    </section>
+    <section class="content-panel">
+        <h2>@Localizer["Recent coach messages"]</h2>
+        @foreach (var message in Model.RecentMessages)
+        {
+            <p>@message</p>
+        }
+    </section>
+}
+else
+{
+    <section class="content-panel">
+        <h2>@Localizer["Development users"]</h2>
+        <p>admin@rankforge.local / Pass.123</p>
+        <p>coach@rankforge.local / Pass.123</p>
+        <p>student@rankforge.local / Pass.123</p>
+    </section>
+}

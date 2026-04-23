@@ -1,0 +1,47 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #eef2f6;
+  color: #15202b;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+main {
+  width: min(1120px, calc(100% - 32px));
+  margin: 32px auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #d9e2ec;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+input,
+button {
+  min-height: 40px;
+  border-radius: 6px;
+  border: 1px solid #b7c4d4;
+  padding: 0 12px;
+  margin: 4px;
+}
+
+button {
+  background: #0f766e;
+  color: #fff;
+  border-color: #0f766e;
+  font-weight: 700;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

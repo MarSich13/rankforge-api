@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Coaching tasks" xml:space="preserve"><value>Juhendamise ülesanded</value></data>
+  <data name="Task" xml:space="preserve"><value>Ülesanne</value></data>
+  <data name="Due" xml:space="preserve"><value>Tähtaeg</value></data>
+  <data name="Submissions" xml:space="preserve"><value>Esitamised</value></data>
+</root>
