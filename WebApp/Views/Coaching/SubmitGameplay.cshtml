@@ -1,0 +1,25 @@
+@model WebApp.ViewModels.StudentGameplayCreateViewModel
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+
+<section class="content-panel">
+    <header class="section-header">
+        <div>
+            <p class="eyebrow">RankForge</p>
+            <h1>@Localizer["Upload gameplay"]</h1>
+        </div>
+        <a class="btn btn-outline-primary" asp-action="Index">@Localizer["Back"]</a>
+    </header>
+    <form method="post" class="admin-form">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <label asp-for="EnrollmentId"></label>
+        <select asp-for="EnrollmentId" asp-items="Model.Enrollments" class="form-select"></select>
+        <span asp-validation-for="EnrollmentId" class="text-danger"></span>
+        <label asp-for="VideoUrl"></label>
+        <input asp-for="VideoUrl" class="form-control" />
+        <span asp-validation-for="VideoUrl" class="text-danger"></span>
+        <label asp-for="Notes"></label>
+        <textarea asp-for="Notes" class="form-control" rows="7"></textarea>
+        <span asp-validation-for="Notes" class="text-danger"></span>
+        <button class="btn btn-primary" type="submit">@Localizer["Send to coach"]</button>
+    </form>
+</section>

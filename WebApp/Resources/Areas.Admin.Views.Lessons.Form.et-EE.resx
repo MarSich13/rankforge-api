@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Add lesson" xml:space="preserve"><value>Lisa tund</value></data>
+  <data name="Edit lesson" xml:space="preserve"><value>Muuda tundi</value></data>
+  <data name="Back" xml:space="preserve"><value>Tagasi</value></data>
+  <data name="Save lesson" xml:space="preserve"><value>Salvesta tund</value></data>
+</root>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Submit task" xml:space="preserve"><value>Esita ülesanne</value></data>
+  <data name="Back" xml:space="preserve"><value>Tagasi</value></data>
+  <data name="Submit completion" xml:space="preserve"><value>Esita sooritus</value></data>
+</root>

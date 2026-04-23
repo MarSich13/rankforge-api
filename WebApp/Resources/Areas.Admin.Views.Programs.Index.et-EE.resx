@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Coaching programs" xml:space="preserve"><value>Juhendamisprogrammid</value></data>
+  <data name="Add program" xml:space="preserve"><value>Lisa programm</value></data>
+  <data name="Program" xml:space="preserve"><value>Programm</value></data>
+  <data name="Game" xml:space="preserve"><value>Mäng</value></data>
+  <data name="Coach" xml:space="preserve"><value>Treener</value></data>
+  <data name="Level" xml:space="preserve"><value>Tase</value></data>
+  <data name="Price" xml:space="preserve"><value>Hind</value></data>
+  <data name="Usage" xml:space="preserve"><value>Kasutus</value></data>
+  <data name="{0} lessons, {1} enrollments" xml:space="preserve"><value>{0} tundi, {1} registreerimist</value></data>
+  <data name="Lessons" xml:space="preserve"><value>Tunnid</value></data>
+  <data name="Edit" xml:space="preserve"><value>Muuda</value></data>
+  <data name="Delete" xml:space="preserve"><value>Kustuta</value></data>
+</root>

@@ -1,7 +1,7 @@
 # RankForge
 
 RankForge is an ASP.NET Core project for a videogame coaching platform. It follows
-the assignment shape: domain model, REST API v1 DTOs, Swagger, JWT/refresh tokens,
+the assignment shape: domain model, formally versioned REST API v1 DTOs, Swagger, JWT/refresh tokens,
 MVC client UX, protected admin area, UI and DB translations, and a separate client.
 
 ## Development
@@ -18,6 +18,8 @@ Open:
 - Separate client: serve `ClientApp` from another origin, for example with Docker Compose
 
 Browser login uses `/Account/Login`. REST/JWT login uses `/api/v1/auth/login`.
+API controllers are versioned with ASP.NET API versioning and URL-segment routes in the form
+`/api/v{version}/...`.
 
 ## Database migrations
 
@@ -41,12 +43,18 @@ Seed users:
 
 - `admin@rankforge.local` / `Pass.123`
 - `coach@rankforge.local` / `Pass.123`
+- `coach2@rankforge.local` / `Pass.123`
 - `student@rankforge.local` / `Pass.123`
+- `student2@rankforge.local` / `Pass.123`
 
 ## Separate client
 
-The vanilla JS client in `ClientApp` uses JWT and refresh tokens, then performs CRUD-style
-operations against the backend API for games, training tasks, and gameplay submissions.
+The vanilla JS client in `ClientApp` uses JWT and refresh tokens, then performs full CRUD
+operations against the backend API for:
+
+- games
+- coaching programs
+- lessons
 
 ```powershell
 docker compose up --build
@@ -54,3 +62,17 @@ docker compose up --build
 
 Backend: http://localhost:8080  
 Client: http://localhost:5173
+
+## VPS deployment
+
+GitLab CI now builds and pushes separate API and client images, then deploys them together with
+`docker-compose.vps.yml`.
+
+Set these protected CI/CD variables in GitLab before deploying from `main`:
+
+- `SSH_PRIVATE_KEY`
+- `VPS_HOST`
+- `VPS_USER`
+- `VPS_PATH`
+- `JWT_SIGNING_KEY`
+- `CLIENT_ORIGIN`

@@ -1,3 +1,4 @@
+using Asp.Versioning;
 using App.DAL.EF;
 using App.Domain;
 using App.DTO.v1;
@@ -9,7 +10,8 @@ using WebApp.Services;
 namespace WebApp.ApiControllers.v1;
 
 [ApiController]
-[Route("api/v1/[controller]")]
+[ApiVersion("1.0")]
+[Route("api/v{version:apiVersion}/[controller]")]
 public class AuthController(AppDbContext db, TokenService tokenService, IOptions<JwtOptions> jwtOptions) : ControllerBase
 {
     [HttpPost("register")]

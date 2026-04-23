@@ -1,0 +1,32 @@
+@model WebApp.ViewModels.CoachRankProgressIndexViewModel
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+
+<section class="content-panel">
+    <header class="section-header">
+        <div>
+            <p class="eyebrow">@Localizer["Coach"]</p>
+            <h1>@Localizer["Rank progress"]</h1>
+        </div>
+        <div class="button-row">
+            <a class="btn btn-outline-primary" asp-action="Submissions">@Localizer["Submissions"]</a>
+            <a class="btn btn-primary" asp-action="AddProgress">@Localizer["Add progress"]</a>
+        </div>
+    </header>
+    <table class="table admin-table">
+        <thead>
+        <tr><th>@Localizer["Student"]</th><th>@Localizer["Game"]</th><th>@Localizer["Rank"]</th><th>@Localizer["Rating"]</th><th>@Localizer["Recorded"]</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.Student</td>
+                <td>@item.Game</td>
+                <td>@item.RankName</td>
+                <td>@item.Rating</td>
+                <td>@item.RecordedOn</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>

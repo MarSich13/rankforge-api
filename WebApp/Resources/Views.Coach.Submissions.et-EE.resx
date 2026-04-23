@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Coach" xml:space="preserve"><value>Treener</value></data>
+  <data name="Gameplay submissions" xml:space="preserve"><value>Mängusalvestuste esitamised</value></data>
+  <data name="Training tasks" xml:space="preserve"><value>Treeningülesanded</value></data>
+  <data name="Search student, program, notes" xml:space="preserve"><value>Otsi õpilast, programmi või märkmeid</value></data>
+  <data name="Filter" xml:space="preserve"><value>Filtreeri</value></data>
+  <data name="Clear" xml:space="preserve"><value>Tühjenda</value></data>
+  <data name="Showing {0} of {1} submissions" xml:space="preserve"><value>Näitan {0} / {1} esitamist</value></data>
+  <data name="Student" xml:space="preserve"><value>Õpilane</value></data>
+  <data name="Program" xml:space="preserve"><value>Programm</value></data>
+  <data name="Submission" xml:space="preserve"><value>Esitamine</value></data>
+  <data name="Status" xml:space="preserve"><value>Staatus</value></data>
+  <data name="Open video" xml:space="preserve"><value>Ava video</value></data>
+  <data name="Review" xml:space="preserve"><value>Arvusta</value></data>
+  <data name="Rank progress" xml:space="preserve"><value>Rangiprogress</value></data>
+</root>

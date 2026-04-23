@@ -1,0 +1,46 @@
+@model WebApp.ViewModels.CoachSubmissionsIndexViewModel
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+
+<section class="content-panel">
+    <header class="section-header">
+        <div>
+            <p class="eyebrow">@Localizer["Coach"]</p>
+            <h1>@Localizer["Gameplay submissions"]</h1>
+        </div>
+        <div class="button-row">
+            <a class="btn btn-outline-primary" asp-action="Progress">@Localizer["Rank progress"]</a>
+            <a class="btn btn-primary" asp-action="Tasks">@Localizer["Training tasks"]</a>
+        </div>
+    </header>
+    <form asp-action="Submissions" method="get" class="filter-bar coach-filter">
+        <input asp-for="Search" class="form-control" placeholder="@Localizer["Search student, program, notes"]" />
+        <select asp-for="Status" asp-items="Model.Statuses" class="form-select"></select>
+        <button class="btn btn-primary" type="submit">@Localizer["Filter"]</button>
+        <a class="btn btn-outline-primary" asp-action="Submissions">@Localizer["Clear"]</a>
+    </form>
+    <p class="muted-count">@Localizer["Showing {0} of {1} submissions", Model.FilteredCount, Model.TotalCount]</p>
+    <table class="table admin-table">
+        <thead>
+        <tr><th>@Localizer["Student"]</th><th>@Localizer["Program"]</th><th>@Localizer["Submission"]</th><th>@Localizer["Status"]</th><th></th></tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.Student</td>
+                <td>@item.Program</td>
+                <td>
+                    <a href="@item.VideoUrl" target="_blank" rel="noreferrer">@Localizer["Open video"]</a>
+                    <p>@item.Notes</p>
+                    @if (!string.IsNullOrWhiteSpace(item.Feedback))
+                    {
+                        <p class="muted-count">@item.Feedback</p>
+                    }
+                </td>
+                <td>@item.Status</td>
+                <td><a class="btn btn-outline-primary" asp-action="Review" asp-route-id="@item.Id">@Localizer["Review"]</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>

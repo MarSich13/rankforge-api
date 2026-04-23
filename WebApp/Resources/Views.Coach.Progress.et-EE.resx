@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Coach" xml:space="preserve"><value>Treener</value></data>
+  <data name="Rank progress" xml:space="preserve"><value>Rangiprogress</value></data>
+  <data name="Submissions" xml:space="preserve"><value>Esitamised</value></data>
+  <data name="Add progress" xml:space="preserve"><value>Lisa progress</value></data>
+  <data name="Student" xml:space="preserve"><value>Õpilane</value></data>
+  <data name="Game" xml:space="preserve"><value>MÃ¤ng</value></data>
+  <data name="Rank" xml:space="preserve"><value>Rank</value></data>
+  <data name="Rating" xml:space="preserve"><value>Reiting</value></data>
+  <data name="Recorded" xml:space="preserve"><value>Salvestatud</value></data>
+</root>

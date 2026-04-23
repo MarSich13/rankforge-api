@@ -1,0 +1,47 @@
+@model WebApp.ViewModels.AdminEnrollmentIndexViewModel
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+
+<section class="admin-shell">
+    <header class="section-header">
+        <div>
+            <p class="eyebrow">Admin</p>
+            <h1>@Localizer["Enrollments"]</h1>
+        </div>
+        <a class="btn btn-primary" asp-action="Create">@Localizer["Enroll student"]</a>
+    </header>
+    @if (TempData["AdminMessage"] is string message)
+    {
+        <p class="alert alert-warning">@message</p>
+    }
+    <form asp-action="Index" method="get" class="filter-bar">
+        <input asp-for="Search" class="form-control" placeholder="@Localizer["Search student, email, program, coach"]" />
+        <select asp-for="StudentId" asp-items="Model.Students" class="form-select"></select>
+        <select asp-for="ProgramId" asp-items="Model.Programs" class="form-select"></select>
+        <select asp-for="Status" asp-items="Model.Statuses" class="form-select"></select>
+        <button class="btn btn-primary" type="submit">@Localizer["Filter"]</button>
+        <a class="btn btn-outline-primary" asp-action="Index">@Localizer["Clear"]</a>
+    </form>
+    <p class="muted-count">@Localizer["Showing {0} of {1} enrollments", Model.FilteredCount, Model.TotalCount]</p>
+    <table class="table admin-table">
+        <thead>
+        <tr><th>@Localizer["Student"]</th><th>@Localizer["Program"]</th><th>@Localizer["Coach"]</th><th>@Localizer["Status"]</th><th></th></tr>
+        </thead>
+        <tbody>
+        @foreach (var enrollment in Model.Items)
+        {
+            <tr>
+                <td>@enrollment.Student</td>
+                <td>@enrollment.Program</td>
+                <td>@enrollment.Coach</td>
+                <td>@enrollment.Status</td>
+                <td class="row-actions">
+                    <a asp-action="Edit" asp-route-id="@enrollment.Id">@Localizer["Edit"]</a>
+                    <form asp-action="Delete" asp-route-id="@enrollment.Id" method="post">
+                        <button type="submit">@Localizer["Delete"]</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>

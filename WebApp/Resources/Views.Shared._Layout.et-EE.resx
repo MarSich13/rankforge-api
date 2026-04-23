@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Home" xml:space="preserve"><value>Avaleht</value></data>
+  <data name="Coaching" xml:space="preserve"><value>Juhendamine</value></data>
+  <data name="Coach desk" xml:space="preserve"><value>Treeneri töölaud</value></data>
+  <data name="Admin" xml:space="preserve"><value>Admin</value></data>
+  <data name="Programs" xml:space="preserve"><value>Programmid</value></data>
+  <data name="Logout" xml:space="preserve"><value>Logi välja</value></data>
+  <data name="Login" xml:space="preserve"><value>Logi sisse</value></data>
+  <data name="Progress" xml:space="preserve"><value>Progress</value></data>
+</root>

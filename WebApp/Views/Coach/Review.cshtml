@@ -1,0 +1,29 @@
+@model WebApp.ViewModels.CoachReviewFormViewModel
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+
+<section class="content-panel">
+    <header class="section-header">
+        <div>
+            <p class="eyebrow">@Localizer["Coach"]</p>
+            <h1>@Localizer["Review gameplay"]</h1>
+        </div>
+        <a class="btn btn-outline-primary" asp-action="Submissions">@Localizer["Back"]</a>
+    </header>
+    <div class="review-summary">
+        <p><strong>@Localizer["Student"]:</strong> @Model.Student</p>
+        <p><strong>@Localizer["Program"]:</strong> @Model.Program</p>
+        <p><strong>@Localizer["Video"]:</strong> <a href="@Model.VideoUrl" target="_blank" rel="noreferrer">@Model.VideoUrl</a></p>
+        <p><strong>@Localizer["Notes"]:</strong> @Model.Notes</p>
+    </div>
+    <form method="post" class="admin-form">
+        <input asp-for="SubmissionId" type="hidden" />
+        <label asp-for="Status"></label>
+        <select asp-for="Status" asp-items="Model.Statuses" class="form-select"></select>
+        <label asp-for="Feedback"></label>
+        <textarea asp-for="Feedback" class="form-control" rows="8"></textarea>
+        <span asp-validation-for="Feedback" class="text-danger"></span>
+        <label asp-for="ReviewVideoUrl"></label>
+        <input asp-for="ReviewVideoUrl" class="form-control" />
+        <button class="btn btn-primary" type="submit">@Localizer["Save review"]</button>
+    </form>
+</section>

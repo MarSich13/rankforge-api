@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Coach" xml:space="preserve"><value>Treener</value></data>
+  <data name="Training tasks" xml:space="preserve"><value>Treeningülesanded</value></data>
+  <data name="Submissions" xml:space="preserve"><value>Esitamised</value></data>
+  <data name="Assign task" xml:space="preserve"><value>Määra ülesanne</value></data>
+  <data name="Task" xml:space="preserve"><value>Ülesanne</value></data>
+  <data name="Student" xml:space="preserve"><value>Õpilane</value></data>
+  <data name="Program" xml:space="preserve"><value>Programm</value></data>
+  <data name="Due" xml:space="preserve"><value>Tähtaeg</value></data>
+  <data name="No submissions" xml:space="preserve"><value>Esitamisi pole</value></data>
+  <data name="Review submission" xml:space="preserve"><value>Arvusta esitust</value></data>
+  <data name="Rank progress" xml:space="preserve"><value>Rangiprogress</value></data>
+</root>

@@ -1,0 +1,25 @@
+@model WebApp.ViewModels.AdminEnrollmentFormViewModel
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+
+<section class="admin-shell narrow">
+    <header class="section-header">
+        <div>
+            <p class="eyebrow">Admin</p>
+            <h1>@(Model.Id == Guid.Empty ? Localizer["Enroll student"] : Localizer["Edit enrollment"])</h1>
+        </div>
+    </header>
+    <form method="post" class="admin-form">
+        <input asp-for="Id" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <label asp-for="StudentId"></label>
+        <select asp-for="StudentId" asp-items="Model.Students" class="form-select"></select>
+        <span asp-validation-for="StudentId" class="text-danger"></span>
+        <label asp-for="CoachingProgramId"></label>
+        <select asp-for="CoachingProgramId" asp-items="Model.Programs" class="form-select"></select>
+        <span asp-validation-for="CoachingProgramId" class="text-danger"></span>
+        <label asp-for="Status"></label>
+        <select asp-for="Status" asp-items="Model.Statuses" class="form-select"></select>
+        <button class="btn btn-primary" type="submit">@Localizer["Save enrollment"]</button>
+        <a class="btn btn-outline-primary" asp-action="Index">@Localizer["Cancel"]</a>
+    </form>
+</section>

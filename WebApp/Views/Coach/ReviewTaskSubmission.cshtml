@@ -1,0 +1,27 @@
+@model WebApp.ViewModels.CoachTaskSubmissionReviewViewModel
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+
+<section class="content-panel">
+    <header class="section-header">
+        <div>
+            <p class="eyebrow">@Localizer["Coach"]</p>
+            <h1>@Localizer["Review task submission"]</h1>
+        </div>
+        <a class="btn btn-outline-primary" asp-action="Tasks">@Localizer["Back"]</a>
+    </header>
+    <div class="review-summary">
+        <p><strong>@Localizer["Student"]:</strong> @Model.Student</p>
+        <p><strong>@Localizer["Task"]:</strong> @Model.TaskTitle</p>
+        <p><strong>@Localizer["Submitted"]:</strong> @Model.SubmittedAtUtc.ToLocalTime().ToString("g")</p>
+        <p><strong>@Localizer["Student notes"]:</strong> @Model.StudentNotes</p>
+    </div>
+    <form method="post" class="admin-form">
+        <input asp-for="SubmissionId" type="hidden" />
+        <label asp-for="Status"></label>
+        <select asp-for="Status" asp-items="Model.Statuses" class="form-select"></select>
+        <label asp-for="CoachFeedback"></label>
+        <textarea asp-for="CoachFeedback" class="form-control" rows="7"></textarea>
+        <span asp-validation-for="CoachFeedback" class="text-danger"></span>
+        <button class="btn btn-primary" type="submit">@Localizer["Save feedback"]</button>
+    </form>
+</section>

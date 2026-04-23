@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Enroll student" xml:space="preserve"><value>Registreeri õpilane</value></data>
+  <data name="Edit enrollment" xml:space="preserve"><value>Muuda registreerimist</value></data>
+  <data name="Save enrollment" xml:space="preserve"><value>Salvesta registreerimine</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Tühista</value></data>
+</root>

@@ -1,0 +1,42 @@
+@model WebApp.ViewModels.AdminLessonFormViewModel
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+
+<section class="admin-shell">
+    <header class="section-header">
+        <div>
+            <p class="eyebrow">Admin</p>
+            <h1>@(Model.Id == Guid.Empty ? Localizer["Add lesson"] : Localizer["Edit lesson"])</h1>
+        </div>
+        <a class="btn btn-outline-primary" asp-action="Index" asp-route-programId="@Model.CoachingProgramId">@Localizer["Back"]</a>
+    </header>
+    <form method="post" class="admin-form">
+        <input asp-for="Id" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <label asp-for="CoachingProgramId"></label>
+        <select asp-for="CoachingProgramId" asp-items="Model.Programs" class="form-select"></select>
+        <span asp-validation-for="CoachingProgramId" class="text-danger"></span>
+        <div class="form-grid">
+            <div>
+                <label asp-for="TitleEn"></label>
+                <input asp-for="TitleEn" class="form-control" />
+                <span asp-validation-for="TitleEn" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="TitleEt"></label>
+                <input asp-for="TitleEt" class="form-control" />
+            </div>
+            <div>
+                <label asp-for="TitleRu"></label>
+                <input asp-for="TitleRu" class="form-control" />
+            </div>
+            <div>
+                <label asp-for="ScheduledAtUtc"></label>
+                <input asp-for="ScheduledAtUtc" class="form-control" />
+            </div>
+        </div>
+        <label asp-for="Content"></label>
+        <textarea asp-for="Content" class="form-control" rows="7"></textarea>
+        <span asp-validation-for="Content" class="text-danger"></span>
+        <button class="btn btn-primary" type="submit">@Localizer["Save lesson"]</button>
+    </form>
+</section>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Lessons" xml:space="preserve"><value>Tunnid</value></data>
+  <data name="Add lesson" xml:space="preserve"><value>Lisa tund</value></data>
+  <data name="Lesson" xml:space="preserve"><value>Tund</value></data>
+  <data name="Program" xml:space="preserve"><value>Programm</value></data>
+  <data name="Scheduled UTC" xml:space="preserve"><value>Planeeritud UTC</value></data>
+  <data name="Edit" xml:space="preserve"><value>Muuda</value></data>
+  <data name="Delete" xml:space="preserve"><value>Kustuta</value></data>
+</root>

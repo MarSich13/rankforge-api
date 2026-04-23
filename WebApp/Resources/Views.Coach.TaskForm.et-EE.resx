@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Coach" xml:space="preserve"><value>Treener</value></data>
+  <data name="Assign task" xml:space="preserve"><value>Määra ülesanne</value></data>
+  <data name="Back" xml:space="preserve"><value>Tagasi</value></data>
+  <data name="Save task" xml:space="preserve"><value>Salvesta ülesanne</value></data>
+</root>

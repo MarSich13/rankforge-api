@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="RankForge operations" xml:space="preserve"><value>RankForge haldus</value></data>
+  <data name="Games" xml:space="preserve"><value>Mängud</value></data>
+  <data name="Programs" xml:space="preserve"><value>Programmid</value></data>
+  <data name="Lessons" xml:space="preserve"><value>Tunnid</value></data>
+  <data name="Enrollments" xml:space="preserve"><value>Registreerimised</value></data>
+  <data name="Users" xml:space="preserve"><value>Kasutajad</value></data>
+  <data name="Active enrollments" xml:space="preserve"><value>Aktiivsed registreerimised</value></data>
+</root>

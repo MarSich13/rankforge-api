@@ -1,0 +1,51 @@
+@model WebApp.ViewModels.CoachTasksIndexViewModel
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+
+<section class="content-panel">
+    <header class="section-header">
+        <div>
+            <p class="eyebrow">@Localizer["Coach"]</p>
+            <h1>@Localizer["Training tasks"]</h1>
+        </div>
+        <div class="button-row">
+            <a class="btn btn-outline-primary" asp-action="Submissions">@Localizer["Submissions"]</a>
+            <a class="btn btn-outline-primary" asp-action="Progress">@Localizer["Rank progress"]</a>
+            <a class="btn btn-primary" asp-action="CreateTask">@Localizer["Assign task"]</a>
+        </div>
+    </header>
+    <table class="table admin-table">
+        <thead>
+        <tr><th>@Localizer["Task"]</th><th>@Localizer["Student"]</th><th>@Localizer["Program"]</th><th>@Localizer["Due"]</th><th>@Localizer["Submissions"]</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var task in Model.Items)
+        {
+            <tr>
+                <td><strong>@task.Title</strong></td>
+                <td>@task.Student</td>
+                <td>@task.Program</td>
+                <td>@task.DueAtUtc?.ToLocalTime().ToString("g")</td>
+                <td>
+                    @if (task.SubmissionItems.Count == 0)
+                    {
+                        <span>@Localizer["No submissions"]</span>
+                    }
+                    else
+                    {
+                        @foreach (var submission in task.SubmissionItems)
+                        {
+                            <p><strong>@submission.Status</strong> @submission.CreatedAtUtc.ToLocalTime().ToString("g")</p>
+                            <p>@submission.Notes</p>
+                            @if (!string.IsNullOrWhiteSpace(submission.CoachFeedback))
+                            {
+                                <p class="muted-count">@submission.CoachFeedback</p>
+                            }
+                            <a asp-action="ReviewTaskSubmission" asp-route-id="@submission.Id">@Localizer["Review submission"]</a>
+                        }
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>

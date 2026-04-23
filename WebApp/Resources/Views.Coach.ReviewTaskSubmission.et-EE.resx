@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Coach" xml:space="preserve"><value>Treener</value></data>
+  <data name="Review task submission" xml:space="preserve"><value>Arvusta ülesande esitust</value></data>
+  <data name="Back" xml:space="preserve"><value>Tagasi</value></data>
+  <data name="Student" xml:space="preserve"><value>Õpilane</value></data>
+  <data name="Task" xml:space="preserve"><value>Ülesanne</value></data>
+  <data name="Submitted" xml:space="preserve"><value>Esitatud</value></data>
+  <data name="Student notes" xml:space="preserve"><value>Õpilase märkmed</value></data>
+  <data name="Save feedback" xml:space="preserve"><value>Salvesta tagasiside</value></data>
+</root>

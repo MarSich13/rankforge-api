@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Add program" xml:space="preserve"><value>Lisa programm</value></data>
+  <data name="Edit program" xml:space="preserve"><value>Muuda programmi</value></data>
+  <data name="Back" xml:space="preserve"><value>Tagasi</value></data>
+  <data name="Save program" xml:space="preserve"><value>Salvesta programm</value></data>
+</root>

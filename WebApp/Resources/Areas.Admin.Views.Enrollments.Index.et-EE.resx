@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Enrollments" xml:space="preserve"><value>Registreerimised</value></data>
+  <data name="Enroll student" xml:space="preserve"><value>Registreeri õpilane</value></data>
+  <data name="Search student, email, program, coach" xml:space="preserve"><value>Otsi õpilast, e-posti, programmi või treenerit</value></data>
+  <data name="Filter" xml:space="preserve"><value>Filtreeri</value></data>
+  <data name="Clear" xml:space="preserve"><value>Tühjenda</value></data>
+  <data name="Showing {0} of {1} enrollments" xml:space="preserve"><value>Näitan {0} / {1} registreerimist</value></data>
+  <data name="Student" xml:space="preserve"><value>Õpilane</value></data>
+  <data name="Program" xml:space="preserve"><value>Programm</value></data>
+  <data name="Coach" xml:space="preserve"><value>Treener</value></data>
+  <data name="Status" xml:space="preserve"><value>Staatus</value></data>
+  <data name="Edit" xml:space="preserve"><value>Muuda</value></data>
+  <data name="Delete" xml:space="preserve"><value>Kustuta</value></data>
+</root>

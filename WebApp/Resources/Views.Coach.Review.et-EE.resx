@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Coach" xml:space="preserve"><value>Treener</value></data>
+  <data name="Review gameplay" xml:space="preserve"><value>Arvusta mängu</value></data>
+  <data name="Back" xml:space="preserve"><value>Tagasi</value></data>
+  <data name="Student" xml:space="preserve"><value>Õpilane</value></data>
+  <data name="Program" xml:space="preserve"><value>Programm</value></data>
+  <data name="Video" xml:space="preserve"><value>Video</value></data>
+  <data name="Notes" xml:space="preserve"><value>Märkmed</value></data>
+  <data name="Save review" xml:space="preserve"><value>Salvesta arvustus</value></data>
+</root>
