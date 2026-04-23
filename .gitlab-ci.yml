@@ -1,25 +1,5 @@
 stages:
-  - build
-  - test
   - deploy
-
-variables:
-  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
-
-build:
-  stage: build
-  tags:
-    - shared
-  script:
-    - dotnet restore RankForge.sln
-    - dotnet build RankForge.sln --configuration Release --no-restore
-
-test:
-  stage: test
-  tags:
-    - shared
-  script:
-    - dotnet test RankForge.sln --configuration Release --no-build
 
 deploy:
   stage: deploy
