@@ -12,5 +12,5 @@ public record TaskSubmissionDto(Guid Id, Guid TrainingTaskId, string Notes, stri
 public record TaskSubmissionCreateDto(string Notes);
 public record GameplaySubmissionDto(Guid Id, Guid EnrollmentId, string VideoUrl, string Notes, string Status, string? Feedback);
 public record GameplaySubmissionCreateDto(Guid EnrollmentId, string VideoUrl, string Notes);
-public record RankProgressDto(Guid Id, Guid EnrollmentId, string RankName, int Rating, DateOnly RecordedOn);
+public record RankProgressDto(Guid Id, Guid StudentId, Guid GameId, string Game, string RankName, int Rating, DateOnly RecordedOn);
 public record MessageDto(Guid Id, Guid SenderId, string Sender, string Body, DateTime CreatedAtUtc);

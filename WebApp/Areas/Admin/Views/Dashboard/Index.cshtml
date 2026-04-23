@@ -1,15 +1,21 @@
 @model WebApp.ViewModels.AdminDashboardViewModel
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
 
 <section class="admin-shell">
     <header>
         <p class="eyebrow">Admin</p>
-        <h1>RankForge operations</h1>
-        <a class="btn btn-outline-primary" asp-area="Admin" asp-controller="Games" asp-action="Index">Manage games</a>
+        <h1>@Localizer["RankForge operations"]</h1>
+        <div class="button-row">
+            <a class="btn btn-outline-primary" asp-area="Admin" asp-controller="Games" asp-action="Index">@Localizer["Games"]</a>
+            <a class="btn btn-outline-primary" asp-area="Admin" asp-controller="Programs" asp-action="Index">@Localizer["Programs"]</a>
+            <a class="btn btn-outline-primary" asp-area="Admin" asp-controller="Lessons" asp-action="Index">@Localizer["Lessons"]</a>
+            <a class="btn btn-outline-primary" asp-area="Admin" asp-controller="Enrollments" asp-action="Index">@Localizer["Enrollments"]</a>
+        </div>
     </header>
     <div class="metric-grid">
-        <article><strong>@Model.Users</strong><span>Users</span></article>
-        <article><strong>@Model.Games</strong><span>Games</span></article>
-        <article><strong>@Model.Programs</strong><span>Programs</span></article>
-        <article><strong>@Model.ActiveEnrollments</strong><span>Active enrollments</span></article>
+        <article><strong>@Model.Users</strong><span>@Localizer["Users"]</span></article>
+        <article><strong>@Model.Games</strong><span>@Localizer["Games"]</span></article>
+        <article><strong>@Model.Programs</strong><span>@Localizer["Programs"]</span></article>
+        <article><strong>@Model.ActiveEnrollments</strong><span>@Localizer["Active enrollments"]</span></article>
     </div>
 </section>

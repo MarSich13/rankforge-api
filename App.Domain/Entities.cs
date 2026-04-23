@@ -78,9 +78,13 @@ public class TrainingTask : BaseEntity
 public class TaskSubmission : BaseEntity
 {
     public string Notes { get; set; } = string.Empty;
+    public string? CoachFeedback { get; set; }
     public SubmissionStatus Status { get; set; } = SubmissionStatus.Submitted;
     public Guid TrainingTaskId { get; set; }
     public TrainingTask TrainingTask { get; set; } = default!;
+    public Guid? ReviewedByCoachId { get; set; }
+    public AppUser? ReviewedByCoach { get; set; }
+    public DateTime? ReviewedAtUtc { get; set; }
 }
 
 public class GameplaySubmission : BaseEntity
@@ -108,8 +112,10 @@ public class RankProgress : BaseEntity
     public string RankName { get; set; } = string.Empty;
     public int Rating { get; set; }
     public DateOnly RecordedOn { get; set; } = DateOnly.FromDateTime(DateTime.UtcNow);
-    public Guid EnrollmentId { get; set; }
-    public Enrollment Enrollment { get; set; } = default!;
+    public Guid StudentId { get; set; }
+    public AppUser Student { get; set; } = default!;
+    public Guid GameId { get; set; }
+    public Game Game { get; set; } = default!;
 }
 
 public class Conversation : BaseEntity

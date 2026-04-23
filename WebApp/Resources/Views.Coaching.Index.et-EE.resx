@@ -1,7 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <data name="Coaching tasks" xml:space="preserve"><value>Juhendamise ülesanded</value></data>
+  <data name="My coaching" xml:space="preserve"><value>Minu juhendamine</value></data>
+  <data name="Upload gameplay" xml:space="preserve"><value>Laadi mäng üles</value></data>
+  <data name="Training tasks" xml:space="preserve"><value>Treeningülesanded</value></data>
   <data name="Task" xml:space="preserve"><value>Ülesanne</value></data>
   <data name="Due" xml:space="preserve"><value>Tähtaeg</value></data>
   <data name="Submissions" xml:space="preserve"><value>Esitamised</value></data>
+  <data name="Not submitted" xml:space="preserve"><value>Esitamata</value></data>
+  <data name="Submit" xml:space="preserve"><value>Esita</value></data>
+  <data name="Gameplay reviews" xml:space="preserve"><value>Mängu ülevaated</value></data>
+  <data name="Program" xml:space="preserve"><value>Programm</value></data>
+  <data name="Submission" xml:space="preserve"><value>Esitamine</value></data>
+  <data name="Status" xml:space="preserve"><value>Staatus</value></data>
+  <data name="Coach feedback" xml:space="preserve"><value>Treeneri tagasiside</value></data>
+  <data name="Open video" xml:space="preserve"><value>Ava video</value></data>
+  <data name="Waiting for review" xml:space="preserve"><value>Ootab ülevaadet</value></data>
+  <data name="Open review video" xml:space="preserve"><value>Ava ülevaate video</value></data>
+  <data name="Rank progress" xml:space="preserve"><value>Rangiprogress</value></data>
+  <data name="Rank" xml:space="preserve"><value>Rank</value></data>
+  <data name="Rating" xml:space="preserve"><value>Reiting</value></data>
+  <data name="Recorded" xml:space="preserve"><value>Salvestatud</value></data>
+  <data name="Game" xml:space="preserve"><value>MÃ¤ng</value></data>
 </root>

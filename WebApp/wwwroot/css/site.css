@@ -46,6 +46,19 @@ body {
   font-weight: 600;
 }
 
+.nav-links a.active {
+  color: #0f766e;
+}
+
+.dev-link {
+  color: #65758b !important;
+}
+
+.user-chip {
+  color: #5f6c7b;
+  font-weight: 700;
+}
+
 .page-shell {
   width: min(1120px, calc(100% - 32px));
   margin: 32px auto;
@@ -95,6 +108,95 @@ body {
   display: block;
   font-size: 2rem;
   line-height: 1;
+}
+
+.section-header,
+.button-row,
+.row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.button-row,
+.row-actions {
+  justify-content: flex-start;
+}
+
+.row-actions form {
+  display: inline;
+}
+
+.row-actions button {
+  color: #b42318;
+  border: 0;
+  background: transparent;
+  font-weight: 700;
+  padding: 0;
+}
+
+.admin-table {
+  vertical-align: middle;
+}
+
+.admin-form {
+  margin-top: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.filter-bar {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(160px, 1fr)) auto auto;
+  gap: 10px;
+  align-items: end;
+  margin: 20px 0 8px;
+}
+
+.filter-bar .btn {
+  margin-top: 0;
+  min-height: 38px;
+}
+
+.coach-filter {
+  grid-template-columns: minmax(220px, 2fr) minmax(160px, 1fr) auto auto;
+}
+
+.muted-count {
+  color: #5f6c7b;
+  font-weight: 600;
+}
+
+.review-summary {
+  background: #f7f9fc;
+  border: 1px solid #dfe5ee;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.section-stack {
+  margin-top: 24px;
+}
+
+.inline-form {
+  display: inline;
+}
+
+.inline-form button {
+  margin-top: 0;
+}
+
+@media (max-width: 960px) {
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
 }
 
 .auth-panel,

@@ -308,7 +308,7 @@ namespace App.DAL.EF.Migrations
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("TEXT");
 
-                    b.Property<Guid>("EnrollmentId")
+                    b.Property<Guid>("GameId")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("RankName")
@@ -321,12 +321,17 @@ namespace App.DAL.EF.Migrations
                     b.Property<DateOnly>("RecordedOn")
                         .HasColumnType("TEXT");
 
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("UpdatedAtUtc")
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("EnrollmentId");
+                    b.HasIndex("GameId");
+
+                    b.HasIndex("StudentId");
 
                     b.ToTable("RankProgressEntries");
                 });
@@ -369,11 +374,20 @@ namespace App.DAL.EF.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("CoachFeedback")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Notes")
                         .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("ReviewedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("ReviewedByCoachId")
                         .HasColumnType("TEXT");
 
                     b.Property<int>("Status")
@@ -386,6 +400,8 @@ namespace App.DAL.EF.Migrations
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ReviewedByCoachId");
 
                     b.HasIndex("TrainingTaskId");
 
@@ -627,13 +643,21 @@ namespace App.DAL.EF.Migrations
 
             modelBuilder.Entity("App.Domain.RankProgress", b =>
                 {
-                    b.HasOne("App.Domain.Enrollment", "Enrollment")
+                    b.HasOne("App.Domain.Game", "Game")
                         .WithMany()
-                        .HasForeignKey("EnrollmentId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Enrollment");
+                    b.HasOne("App.Domain.AppUser", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Game");
+
+                    b.Navigation("Student");
                 });
 
             modelBuilder.Entity("App.Domain.RefreshToken", b =>
@@ -649,11 +673,18 @@ namespace App.DAL.EF.Migrations
 
             modelBuilder.Entity("App.Domain.TaskSubmission", b =>
                 {
+                    b.HasOne("App.Domain.AppUser", "ReviewedByCoach")
+                        .WithMany()
+                        .HasForeignKey("ReviewedByCoachId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("App.Domain.TrainingTask", "TrainingTask")
                         .WithMany("Submissions")
                         .HasForeignKey("TrainingTaskId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("ReviewedByCoach");
 
                     b.Navigation("TrainingTask");
                 });

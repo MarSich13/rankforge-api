@@ -30,7 +30,7 @@ public static class AppDataSeeder
             new Lesson { CoachingProgram = program, Title = { En = "Crosshair Placement", Et = "Sihiku paigutus", Ru = "Положение прицела" }, Content = "Keep your crosshair at head height and pre-aim common contact points." },
             new TrainingTask { Enrollment = enrollment, Title = { En = "30 minute deathmatch routine", Et = "30 minuti deathmatch", Ru = "30 минут deathmatch" }, Instructions = "Complete two focused deathmatches and write down three repeated mistakes.", DueAtUtc = DateTime.UtcNow.AddDays(3) },
             new GameplaySubmission { Enrollment = enrollment, VideoUrl = "https://example.com/demo-vod", Notes = "Bind loss on defense, struggled with retakes." },
-            new RankProgress { Enrollment = enrollment, RankName = "Gold II", Rating = 62 },
+            new RankProgress { Student = student, Game = game, RankName = "Gold II", Rating = 62 },
             new Conversation { Student = student, Coach = coach, Messages = { new Message { Sender = coach, Body = "Upload your next ranked VOD after the warmup block." } } });
 
         await db.SaveChangesAsync();

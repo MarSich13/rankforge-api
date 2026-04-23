@@ -1,18 +1,53 @@
-@model IReadOnlyList<App.DTO.v1.TrainingTaskDto>
+@model WebApp.ViewModels.StudentCoachingIndexViewModel
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
 
 <section class="content-panel">
-    <h1>@Localizer["Coaching tasks"]</h1>
-    <table class="table">
+    <header class="section-header">
+        <div>
+            <p class="eyebrow">RankForge</p>
+            <h1>@Localizer["My coaching"]</h1>
+        </div>
+        <a class="btn btn-primary" asp-action="SubmitGameplay">@Localizer["Upload gameplay"]</a>
+    </header>
+    <div class="metric-grid">
+        @foreach (var enrollment in Model.Enrollments)
+        {
+            <article>
+                <strong>@enrollment.Program</strong>
+                <span>@enrollment.Game - @enrollment.Coach - @enrollment.Status</span>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="content-panel section-stack">
+    <h2>@Localizer["Rank progress"]</h2>
+    <table class="table admin-table">
         <thead>
-        <tr>
-            <th>@Localizer["Task"]</th>
-            <th>@Localizer["Due"]</th>
-            <th>@Localizer["Submissions"]</th>
-        </tr>
+        <tr><th>@Localizer["Game"]</th><th>@Localizer["Rank"]</th><th>@Localizer["Rating"]</th><th>@Localizer["Recorded"]</th></tr>
         </thead>
         <tbody>
-        @foreach (var task in Model)
+        @foreach (var progress in Model.RankProgress)
+        {
+            <tr>
+                <td>@progress.Game</td>
+                <td>@progress.RankName</td>
+                <td>@progress.Rating</td>
+                <td>@progress.RecordedOn</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>
+
+<section class="content-panel section-stack">
+    <h2>@Localizer["Training tasks"]</h2>
+    <table class="table admin-table">
+        <thead>
+        <tr><th>@Localizer["Task"]</th><th>@Localizer["Due"]</th><th>@Localizer["Submissions"]</th><th></th></tr>
+        </thead>
+        <tbody>
+        @foreach (var task in Model.Tasks)
         {
             <tr>
                 <td>
@@ -20,7 +55,61 @@
                     <p>@task.Instructions</p>
                 </td>
                 <td>@task.DueAtUtc?.ToLocalTime().ToString("g")</td>
-                <td>@task.SubmissionCount</td>
+                <td>
+                    @if (task.Submissions.Count == 0)
+                    {
+                        <span>@Localizer["Not submitted"]</span>
+                    }
+                    else
+                    {
+                        @foreach (var submission in task.Submissions)
+                        {
+                            <p><strong>@submission.Status</strong> @submission.CreatedAtUtc.ToLocalTime().ToString("g")</p>
+                            <p>@submission.Notes</p>
+                            @if (!string.IsNullOrWhiteSpace(submission.CoachFeedback))
+                            {
+                                <p class="muted-count">@Localizer["Coach feedback"]: @submission.CoachFeedback</p>
+                            }
+                        }
+                    }
+                </td>
+                <td><a class="btn btn-outline-primary" asp-action="SubmitTask" asp-route-id="@task.Id">@Localizer["Submit"]</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>
+
+<section class="content-panel section-stack">
+    <h2>@Localizer["Gameplay reviews"]</h2>
+    <table class="table admin-table">
+        <thead>
+        <tr><th>@Localizer["Program"]</th><th>@Localizer["Submission"]</th><th>@Localizer["Status"]</th><th>@Localizer["Coach feedback"]</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var submission in Model.GameplaySubmissions)
+        {
+            <tr>
+                <td>@submission.Program</td>
+                <td>
+                    <a href="@submission.VideoUrl" target="_blank" rel="noreferrer">@Localizer["Open video"]</a>
+                    <p>@submission.Notes</p>
+                </td>
+                <td>@submission.Status</td>
+                <td>
+                    @if (string.IsNullOrWhiteSpace(submission.Feedback))
+                    {
+                        <span>@Localizer["Waiting for review"]</span>
+                    }
+                    else
+                    {
+                        <p>@submission.Feedback</p>
+                        @if (!string.IsNullOrWhiteSpace(submission.ReviewVideoUrl))
+                        {
+                            <a href="@submission.ReviewVideoUrl" target="_blank" rel="noreferrer">@Localizer["Open review video"]</a>
+                        }
+                    }
+                </td>
             </tr>
         }
         </tbody>

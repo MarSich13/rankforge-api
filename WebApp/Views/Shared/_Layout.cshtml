@@ -1,4 +1,14 @@
 <!DOCTYPE html>
+@using App.Domain
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@{
+    var isSignedIn = User.Identity?.IsAuthenticated == true;
+    var isAdmin = User.IsInRole(AppRoles.Admin);
+    var isCoach = User.IsInRole(AppRoles.Coach);
+    var isStudent = User.IsInRole(AppRoles.Student);
+    var path = Context.Request.Path.Value ?? string.Empty;
+    var isApiPage = path.StartsWith("/swagger", StringComparison.OrdinalIgnoreCase);
+}
 <html lang="@Thread.CurrentThread.CurrentUICulture.Name">
 <head>
     <meta charset="utf-8" />
@@ -12,20 +22,45 @@
     <nav class="container-fluid">
         <a class="brand" asp-area="" asp-controller="Home" asp-action="Index">RankForge</a>
         <div class="nav-links">
-            <a asp-area="" asp-controller="Coaching" asp-action="Index">Coaching</a>
-            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin</a>
-            <a href="/swagger">API</a>
-            <a asp-area="" asp-controller="Home" asp-action="Index" asp-route-culture="en-US">EN</a>
-            <a asp-area="" asp-controller="Home" asp-action="Index" asp-route-culture="et-EE">ET</a>
-            @if (User.Identity?.IsAuthenticated == true)
+            @if (!isSignedIn)
             {
+                <a class="@(path == "/" ? "active" : null)" asp-area="" asp-controller="Home" asp-action="Index">@Localizer["Home"]</a>
+            }
+            @if (isStudent || isAdmin)
+            {
+                <a class="@(path.StartsWith("/Coaching", StringComparison.OrdinalIgnoreCase) ? "active" : null)" asp-area="" asp-controller="Coaching" asp-action="Index">@Localizer["Coaching"]</a>
+            }
+            @if (isCoach || isAdmin)
+            {
+                <a class="@(path.StartsWith("/Coach", StringComparison.OrdinalIgnoreCase) ? "active" : null)" asp-area="" asp-controller="Coach" asp-action="Submissions">@Localizer["Coach desk"]</a>
+                <a asp-area="" asp-controller="Coach" asp-action="Progress">@Localizer["Progress"]</a>
+            }
+            @if (isAdmin)
+            {
+                <a class="@(path.StartsWith("/Admin", StringComparison.OrdinalIgnoreCase) ? "active" : null)" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">@Localizer["Admin"]</a>
+                <a asp-area="Admin" asp-controller="Programs" asp-action="Index">@Localizer["Programs"]</a>
+            }
+            <a class="dev-link @(isApiPage ? "active" : null)" href="/swagger">API</a>
+            <form asp-area="" asp-controller="Culture" asp-action="Set" method="post" class="inline-form">
+                <input name="culture" type="hidden" value="en-US" />
+                <input name="returnUrl" type="hidden" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                <button type="submit">EN</button>
+            </form>
+            <form asp-area="" asp-controller="Culture" asp-action="Set" method="post" class="inline-form">
+                <input name="culture" type="hidden" value="et-EE" />
+                <input name="returnUrl" type="hidden" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                <button type="submit">ET</button>
+            </form>
+            @if (isSignedIn)
+            {
+                <span class="user-chip">@User.Identity?.Name</span>
                 <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
-                    <button type="submit">Logout</button>
+                    <button type="submit">@Localizer["Logout"]</button>
                 </form>
             }
             else
             {
-                <a asp-area="" asp-controller="Account" asp-action="Login">Login</a>
+                <a asp-area="" asp-controller="Account" asp-action="Login">@Localizer["Login"]</a>
             }
         </div>
     </nav>

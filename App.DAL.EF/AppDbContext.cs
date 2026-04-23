@@ -52,5 +52,23 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         modelBuilder.Entity<Message>()
             .HasOne(x => x.Sender).WithMany()
             .HasForeignKey(x => x.SenderId).OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<TaskSubmission>()
+            .HasOne(x => x.ReviewedByCoach)
+            .WithMany()
+            .HasForeignKey(x => x.ReviewedByCoachId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<RankProgress>()
+            .HasOne(x => x.Student)
+            .WithMany()
+            .HasForeignKey(x => x.StudentId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<RankProgress>()
+            .HasOne(x => x.Game)
+            .WithMany()
+            .HasForeignKey(x => x.GameId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }
