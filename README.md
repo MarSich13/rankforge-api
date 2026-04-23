@@ -65,14 +65,19 @@ Client: http://localhost:5173
 
 ## VPS deployment
 
-GitLab CI now builds and pushes separate API and client images, then deploys them together with
-`docker-compose.vps.yml`.
+The course-friendly deployment flow uses a GitLab Runner installed directly on the VPS. The runner
+checks out the repository there, then deploys the backend and the separate client locally with:
+
+```bash
+docker compose -f docker-compose.vps.yml -p rankforge up --build --remove-orphans --detach
+```
 
 Set these protected CI/CD variables in GitLab before deploying from `main`:
 
-- `SSH_PRIVATE_KEY`
-- `VPS_HOST`
-- `VPS_USER`
-- `VPS_PATH`
 - `JWT_SIGNING_KEY`
 - `CLIENT_ORIGIN`
+
+Expected production ports:
+
+- client: `80`
+- api: `8080`

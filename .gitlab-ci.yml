@@ -1,81 +1,31 @@
 stages:
   - build
   - test
-  - docker
   - deploy
 
 variables:
   DOTNET_CLI_TELEMETRY_OPTOUT: "1"
-  API_IMAGE: "$CI_REGISTRY_IMAGE/api:$CI_COMMIT_SHORT_SHA"
-  CLIENT_IMAGE: "$CI_REGISTRY_IMAGE/client:$CI_COMMIT_SHORT_SHA"
 
 build:
-  image: mcr.microsoft.com/dotnet/sdk:8.0
   stage: build
+  tags:
+    - shared
   script:
     - dotnet restore RankForge.sln
     - dotnet build RankForge.sln --configuration Release --no-restore
 
 test:
-  image: mcr.microsoft.com/dotnet/sdk:8.0
   stage: test
+  tags:
+    - shared
   script:
     - dotnet test RankForge.sln --configuration Release --no-build
 
-docker-build-api:
-  image: docker:27
-  stage: docker
-  services:
-    - docker:27-dind
-  script:
-    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
-    - docker build -t "$API_IMAGE" .
-    - docker push "$API_IMAGE"
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-
-docker-build-client:
-  image: docker:27
-  stage: docker
-  services:
-    - docker:27-dind
-  script:
-    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
-    - docker build -t "$CLIENT_IMAGE" ClientApp
-    - docker push "$CLIENT_IMAGE"
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-
-deploy-vps:
-  image: alpine:3.20
+deploy:
   stage: deploy
-  needs:
-    - docker-build-api
-    - docker-build-client
-  before_script:
-    - apk add --no-cache openssh-client
-    - mkdir -p ~/.ssh
-    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
-    - chmod 600 ~/.ssh/id_rsa
-    - ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+  tags:
+    - shared
+  only:
+    - main
   script:
-    - scp docker-compose.vps.yml "$VPS_USER@$VPS_HOST:$VPS_PATH/docker-compose.yml"
-    - |
-      ssh "$VPS_USER@$VPS_HOST" "
-      mkdir -p '$VPS_PATH' &&
-      export API_IMAGE='$API_IMAGE' &&
-      export CLIENT_IMAGE='$CLIENT_IMAGE' &&
-      export JWT_SIGNING_KEY='$JWT_SIGNING_KEY' &&
-      export CLIENT_ORIGIN='$CLIENT_ORIGIN' &&
-      export CI_REGISTRY='$CI_REGISTRY' &&
-      export CI_REGISTRY_USER='$CI_REGISTRY_USER' &&
-      export CI_REGISTRY_PASSWORD='$CI_REGISTRY_PASSWORD' &&
-      cd '$VPS_PATH' &&
-      docker login -u '$CI_REGISTRY_USER' -p '$CI_REGISTRY_PASSWORD' '$CI_REGISTRY' &&
-      docker compose pull &&
-      docker compose up -d
-      "
-  environment:
-    name: production
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+    - docker compose -f docker-compose.vps.yml -p rankforge up --build --remove-orphans --detach
