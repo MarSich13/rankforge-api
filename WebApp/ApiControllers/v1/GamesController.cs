@@ -1,10 +1,9 @@
 using Asp.Versioning;
-using App.DAL.EF;
+using App.BLL.Contracts;
 using App.Domain;
 using App.DTO.v1;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using WebApp.Services;
 
 namespace WebApp.ApiControllers.v1;
@@ -13,71 +12,47 @@ namespace WebApp.ApiControllers.v1;
 [ApiVersion("1.0")]
 [Route("api/v{version:apiVersion}/[controller]")]
 [Authorize(AuthenticationSchemes = JwtAuthenticationHandler.SchemeName)]
-public class GamesController(AppDbContext db) : ControllerBase
+public class GamesController(IGameService gameService) : ControllerBase
 {
     [HttpGet("{id:guid}")]
     [AllowAnonymous]
     public async Task<ActionResult<GameEditDto>> Get(Guid id)
     {
-        var game = await db.Games.FirstOrDefaultAsync(x => x.Id == id);
-        if (game is null) return NotFound();
-
-        return new GameEditDto(game.Id, game.Slug, new LangStrDto(game.Name.En, game.Name.Et, game.Name.Ru));
+        var game = await gameService.GetAsync(id);
+        return game is null ? NotFound() : game;
     }
 
     [HttpGet]
     [AllowAnonymous]
-    public async Task<ActionResult<IEnumerable<GameDto>>> GetAll()
-    {
-        var culture = Thread.CurrentThread.CurrentUICulture.Name;
-        var games = await db.Games.OrderBy(x => x.Slug)
-            .ToListAsync();
-
-        return games
-            .Select(x => new GameDto(x.Id, x.Slug, x.Name.Translate(culture)))
-            .ToList();
-    }
+    public async Task<ActionResult<IEnumerable<GameDto>>> GetAll() =>
+        Ok(await gameService.GetAllAsync(Thread.CurrentThread.CurrentUICulture.Name));
 
     [HttpPost]
     [Authorize(AuthenticationSchemes = JwtAuthenticationHandler.SchemeName, Roles = AppRoles.Admin)]
     public async Task<ActionResult<GameDto>> Create(GameCreateDto dto)
     {
-        var game = new Game { Slug = dto.Slug, Name = { En = dto.Name.En, Et = dto.Name.Et, Ru = dto.Name.Ru } };
-        db.Games.Add(game);
-        await db.SaveChangesAsync();
-        return CreatedAtAction(nameof(Get), new { id = game.Id }, new GameEditDto(game.Id, game.Slug, new LangStrDto(game.Name.En, game.Name.Et, game.Name.Ru)));
+        var game = await gameService.CreateAsync(dto);
+        return CreatedAtAction(nameof(Get), new { id = game.Id }, game);
     }
 
     [HttpPut("{id:guid}")]
     [Authorize(AuthenticationSchemes = JwtAuthenticationHandler.SchemeName, Roles = AppRoles.Admin)]
     public async Task<ActionResult<GameDto>> Update(Guid id, GameUpdateDto dto)
     {
-        var game = await db.Games.FirstOrDefaultAsync(x => x.Id == id);
-        if (game is null) return NotFound();
-
-        game.Slug = dto.Slug;
-        game.Name.En = dto.Name.En;
-        game.Name.Et = dto.Name.Et;
-        game.Name.Ru = dto.Name.Ru;
-        game.UpdatedAtUtc = DateTime.UtcNow;
-        await db.SaveChangesAsync();
-
-        return Ok(new GameDto(game.Id, game.Slug, game.Name.Translate(Thread.CurrentThread.CurrentUICulture.Name)));
+        var game = await gameService.UpdateAsync(id, dto, Thread.CurrentThread.CurrentUICulture.Name);
+        return game is null ? NotFound() : Ok(game);
     }
 
     [HttpDelete("{id:guid}")]
     [Authorize(AuthenticationSchemes = JwtAuthenticationHandler.SchemeName, Roles = AppRoles.Admin)]
     public async Task<IActionResult> Delete(Guid id)
     {
-        var game = await db.Games.Include(x => x.CoachingPrograms).FirstOrDefaultAsync(x => x.Id == id);
-        if (game is null) return NotFound();
-        if (game.CoachingPrograms.Count > 0)
+        var result = await gameService.DeleteAsync(id);
+        return result switch
         {
-            return Conflict("Game has coaching programs and cannot be deleted.");
-        }
-
-        db.Games.Remove(game);
-        await db.SaveChangesAsync();
-        return NoContent();
+            DeleteResult.Deleted => NoContent(),
+            DeleteResult.Conflict => Conflict("Game has coaching programs and cannot be deleted."),
+            _ => NotFound()
+        };
     }
 }
