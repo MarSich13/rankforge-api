@@ -1,10 +1,11 @@
 using System.Globalization;
 using Asp.Versioning;
 using Asp.Versioning.ApiExplorer;
-using App.BLL.Contracts;
-using App.BLL.Services;
 using App.Contracts.DAL;
 using App.DAL.EF;
+using App.Modules.Coaching;
+using App.Modules.Training;
+using App.Modules.Users;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Localization;
@@ -26,9 +27,9 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddScoped<IAppUnitOfWork, AppUnitOfWork>();
-builder.Services.AddScoped<IGameService, GameService>();
-builder.Services.AddScoped<ICoachingProgramService, CoachingProgramService>();
-builder.Services.AddScoped<ILessonService, LessonService>();
+builder.Services.AddUsersModule();
+builder.Services.AddCoachingModule();
+builder.Services.AddTrainingModule();
 builder.Services.AddScoped<TokenService>();
 builder.Services
     .AddAuthentication(options =>

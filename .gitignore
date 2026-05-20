@@ -4,6 +4,10 @@ obj/
 .idea/
 .vscode/
 .dotnet_home/
+.dotnet-cli-home/
+.nuget-packages/
+.nuget-scratch/
+.tmp/
 TestResults/
 *.user
 *.suo

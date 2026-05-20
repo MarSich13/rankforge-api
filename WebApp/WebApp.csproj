@@ -15,10 +15,12 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\App.BLL\App.BLL.csproj" />
     <ProjectReference Include="..\App.Contracts\App.Contracts.csproj" />
     <ProjectReference Include="..\App.DAL.EF\App.DAL.EF.csproj" />
     <ProjectReference Include="..\App.DTO\App.DTO.csproj" />
     <ProjectReference Include="..\App.Resources\App.Resources.csproj" />
+    <ProjectReference Include="..\Modules\Coaching\App.Modules.Coaching.csproj" />
+    <ProjectReference Include="..\Modules\Training\App.Modules.Training.csproj" />
+    <ProjectReference Include="..\Modules\Users\App.Modules.Users.csproj" />
   </ItemGroup>
 </Project>
