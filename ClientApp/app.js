@@ -410,7 +410,7 @@ function authHeaders() {
 }
 
 function apiUrl() {
-  return elements.apiUrl.value.replace(/\/$/, "");
+  return (elements.apiUrl.value || window.location.origin).replace(/\/$/, "");
 }
 
 function setStatus(message) {

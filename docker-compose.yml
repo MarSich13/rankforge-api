@@ -11,10 +11,10 @@ services:
     volumes:
       - rankforge-data:/data
   client:
-    image: nginx:alpine
+    build:
+      context: ./ClientApp
+      dockerfile: Dockerfile
     ports:
       - "5173:80"
-    volumes:
-      - ./ClientApp:/usr/share/nginx/html:ro
 volumes:
   rankforge-data:
