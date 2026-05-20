@@ -59,9 +59,8 @@ public class CoachingProgramService(IAppUnitOfWork unitOfWork) : ICoachingProgra
 
     public async Task<DeleteResult> DeleteAsync(Guid id)
     {
-        var program = await unitOfWork.CoachingPrograms.FindWithDependenciesAsync(id);
+        var program = await unitOfWork.CoachingPrograms.FindTrackingAsync(id);
         if (program is null) return DeleteResult.NotFound;
-        if (program.Lessons.Count > 0 || program.Enrollments.Count > 0) return DeleteResult.Conflict;
 
         unitOfWork.CoachingPrograms.Remove(program);
         await unitOfWork.SaveChangesAsync();

@@ -51,7 +51,7 @@ public class CoachingProgramsController(ICoachingProgramService coachingProgramS
         return result switch
         {
             DeleteResult.Deleted => NoContent(),
-            DeleteResult.Conflict => Conflict("Program has lessons or enrollments and cannot be deleted."),
+            DeleteResult.Conflict => Conflict("Program cannot be deleted because it is still referenced."),
             _ => NotFound()
         };
     }

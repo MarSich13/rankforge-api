@@ -108,16 +108,8 @@ public class ProgramsController(AppDbContext db) : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(Guid id)
     {
-        var program = await db.CoachingPrograms
-            .Include(x => x.Lessons)
-            .Include(x => x.Enrollments)
-            .FirstOrDefaultAsync(x => x.Id == id);
+        var program = await db.CoachingPrograms.FindAsync(id);
         if (program is null) return NotFound();
-        if (program.Lessons.Count > 0 || program.Enrollments.Count > 0)
-        {
-            TempData["AdminMessage"] = "Program has lessons or enrollments and cannot be deleted yet.";
-            return RedirectToAction(nameof(Index));
-        }
 
         db.CoachingPrograms.Remove(program);
         await db.SaveChangesAsync();
