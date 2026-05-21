@@ -21,6 +21,7 @@ public class GameplayReviewMediatorTests
         var submission = await fixture.Mediator.Send(new CreateGameplaySubmissionCommand(
             new GameplaySubmissionCreateDto(enrollment.Id, "https://example.com/replay", "Review me."),
             new TrainingUserContext(student.Id, IsAdmin: false, IsCoach: false)));
+        fixture.DbContext.ChangeTracker.Clear();
 
         var result = await fixture.Mediator.Send(new CreateGameplayReviewCommand(
             new GameplayReviewCreateDto(submission.Value!.Id, "Solid improvement.", "https://example.com/review"),

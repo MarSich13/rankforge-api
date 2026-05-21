@@ -37,6 +37,7 @@ internal sealed class GameplayReviewService(AppDbContext db) : IGameplayReviewSe
     {
         var submission = await db.GameplaySubmissions
             .Include(x => x.Enrollment)
+            .ThenInclude(x => x.CoachingProgram)
             .Include(x => x.Review)
             .FirstOrDefaultAsync(x => x.Id == dto.GameplaySubmissionId);
         if (submission is null) return TrainingResult<GameplayReviewDto>.NotFound("Submission not found.");
