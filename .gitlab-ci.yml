@@ -8,4 +8,4 @@ deploy:
   only:
     - main
   script:
-    - docker compose -f docker-compose.vps.yml -p rankforge up --build --remove-orphans --detach
+    - docker compose -f docker-compose.vps.yml -p rankforge-phase3 up --build --remove-orphans --detach

@@ -7,13 +7,13 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ASPNETCORE_URLS: http://+:8080
-      ConnectionStrings__DefaultConnection: Data Source=/data/rankforge.db
+      ConnectionStrings__DefaultConnection: Data Source=/data/rankforge-phase3.db
       Jwt__SigningKey: ${JWT_SIGNING_KEY}
       Cors__AllowedOrigins__0: ${CLIENT_ORIGIN}
     volumes:
-      - rankforge-data:/data
+      - rankforge-phase3-data:/data
     ports:
-      - "8080:8080"
+      - "${PHASE3_API_PORT:-8084}:8080"
 
   client:
     build:
@@ -21,7 +21,7 @@ services:
       dockerfile: Dockerfile
     restart: unless-stopped
     ports:
-      - "80:80"
+      - "${PHASE3_CLIENT_PORT:-8083}:80"
 
 volumes:
-  rankforge-data:
+  rankforge-phase3-data:
