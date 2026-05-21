@@ -1,4 +1,4 @@
-namespace WebApp.Services;
+namespace App.Modules.Users.Application.Auth;
 
 public class JwtOptions
 {

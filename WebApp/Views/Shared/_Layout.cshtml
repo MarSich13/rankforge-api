@@ -39,6 +39,7 @@
             {
                 <a class="@(path.StartsWith("/Admin", StringComparison.OrdinalIgnoreCase) ? "active" : null)" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">@Localizer["Admin"]</a>
                 <a asp-area="Admin" asp-controller="Programs" asp-action="Index">@Localizer["Programs"]</a>
+                <a asp-area="Admin" asp-controller="Users" asp-action="Index">@Localizer["Users"]</a>
             }
             <a class="dev-link @(isApiPage ? "active" : null)" href="/swagger">API</a>
             <form asp-area="" asp-controller="Culture" asp-action="Set" method="post" class="inline-form">

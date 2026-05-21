@@ -1,0 +1,32 @@
+@model IReadOnlyList<WebApp.ViewModels.AdminRankProgressListItemViewModel>
+
+<section class="admin-shell">
+    <header>
+        <p class="eyebrow">Admin</p>
+        <h1>Rank progress</h1>
+        <a class="btn btn-primary" asp-action="Create">Add progress</a>
+    </header>
+    <table class="table">
+        <thead>
+        <tr><th>Student</th><th>Game</th><th>Rank</th><th>Rating</th><th>Date</th><th></th></tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Student</td>
+                <td>@item.Game</td>
+                <td>@item.RankName</td>
+                <td>@item.Rating</td>
+                <td>@item.RecordedOn</td>
+                <td class="actions">
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                    <form asp-action="Delete" asp-route-id="@item.Id" method="post">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>

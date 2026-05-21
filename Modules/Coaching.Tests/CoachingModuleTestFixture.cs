@@ -61,6 +61,20 @@ internal sealed class CoachingModuleTestFixture : IAsyncDisposable
         return coach;
     }
 
+    public async Task<AppUser> CreateStudentAsync()
+    {
+        var student = new AppUser
+        {
+            Email = $"student-{Guid.NewGuid():N}@rankforge.test",
+            DisplayName = "Test Student",
+            PasswordHash = "hash",
+            Role = AppRoles.Student
+        };
+        DbContext.AppUsers.Add(student);
+        await DbContext.SaveChangesAsync();
+        return student;
+    }
+
     public async Task<Game> CreateGameAsync()
     {
         var game = new Game { Slug = $"game-{Guid.NewGuid():N}" };

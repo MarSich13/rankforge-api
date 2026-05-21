@@ -123,3 +123,67 @@ public class AdminEnrollmentFormViewModel
     public IReadOnlyList<SelectListItem> Programs { get; set; } = [];
     public IReadOnlyList<SelectListItem> Statuses { get; set; } = [];
 }
+
+public class AdminUserListItemViewModel
+{
+    public Guid Id { get; set; }
+    public string Email { get; set; } = string.Empty;
+    public string DisplayName { get; set; } = string.Empty;
+    public string Role { get; set; } = string.Empty;
+    public string? CurrentRank { get; set; }
+}
+
+public class AdminUserFormViewModel
+{
+    public Guid Id { get; set; }
+
+    [Required, EmailAddress]
+    public string Email { get; set; } = string.Empty;
+
+    [Required, Display(Name = "Display name")]
+    public string DisplayName { get; set; } = string.Empty;
+
+    [Required]
+    public string Role { get; set; } = AppRoles.Student;
+
+    [Display(Name = "Current rank")]
+    public string? CurrentRank { get; set; }
+
+    [DataType(DataType.Password)]
+    public string? Password { get; set; }
+
+    public IReadOnlyList<SelectListItem> Roles { get; set; } = [];
+}
+
+public class AdminRankProgressListItemViewModel
+{
+    public Guid Id { get; set; }
+    public string Student { get; set; } = string.Empty;
+    public string Game { get; set; } = string.Empty;
+    public string RankName { get; set; } = string.Empty;
+    public int Rating { get; set; }
+    public DateOnly RecordedOn { get; set; }
+}
+
+public class AdminRankProgressFormViewModel
+{
+    public Guid Id { get; set; }
+
+    [Required, Display(Name = "Student")]
+    public Guid StudentId { get; set; }
+
+    [Required, Display(Name = "Game")]
+    public Guid GameId { get; set; }
+
+    [Required, Display(Name = "Rank")]
+    public string RankName { get; set; } = string.Empty;
+
+    [Range(0, 10000)]
+    public int Rating { get; set; }
+
+    [Required, Display(Name = "Recorded on")]
+    public DateOnly RecordedOn { get; set; } = DateOnly.FromDateTime(DateTime.UtcNow);
+
+    public IReadOnlyList<SelectListItem> Students { get; set; } = [];
+    public IReadOnlyList<SelectListItem> Games { get; set; } = [];
+}

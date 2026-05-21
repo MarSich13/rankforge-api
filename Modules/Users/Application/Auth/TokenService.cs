@@ -6,7 +6,7 @@ using App.Domain;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
-namespace WebApp.Services;
+namespace App.Modules.Users.Application.Auth;
 
 public class TokenService(IOptions<JwtOptions> options)
 {
@@ -33,8 +33,12 @@ public class TokenService(IOptions<JwtOptions> options)
     {
         var parts = token.Split('.');
         if (parts.Length != 3) return null;
+
         var unsigned = $"{parts[0]}.{parts[1]}";
-        if (!CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(Sign(unsigned)), Encoding.UTF8.GetBytes(parts[2]))) return null;
+        if (!CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(Sign(unsigned)), Encoding.UTF8.GetBytes(parts[2])))
+        {
+            return null;
+        }
 
         var payload = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(Base64UrlDecode(parts[1]));
         if (payload is null) return null;
@@ -67,6 +71,7 @@ public class TokenService(IOptions<JwtOptions> options)
         var stored = await db.RefreshTokens.Include(x => x.AppUser)
             .FirstOrDefaultAsync(x => x.TokenHash == hash && x.RevokedAtUtc == null && x.ExpiresAtUtc > DateTime.UtcNow);
         if (stored is null) return null;
+
         stored.RevokedAtUtc = DateTime.UtcNow;
         await db.SaveChangesAsync();
         return stored.AppUser;

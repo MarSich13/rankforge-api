@@ -1,15 +1,15 @@
 using System.Security.Claims;
-using App.DAL.EF;
+using App.Modules.Users.Application.Auth;
+using MediatR;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using WebApp.ViewModels;
 
 namespace WebApp.Controllers;
 
-public class AccountController(AppDbContext db) : Controller
+public class AccountController(IMediator mediator) : Controller
 {
     [HttpGet]
     public IActionResult Login(string? returnUrl = null) => View(new LoginViewModel { ReturnUrl = returnUrl });
@@ -19,8 +19,8 @@ public class AccountController(AppDbContext db) : Controller
     public async Task<IActionResult> Login(LoginViewModel model)
     {
         if (!ModelState.IsValid) return View(model);
-        var user = await db.AppUsers.FirstOrDefaultAsync(x => x.Email == model.Email.ToLower());
-        if (user is null || !PasswordHasher.Verify(model.Password, user.PasswordHash))
+        var user = await mediator.Send(new ValidateCredentialsQuery(model.Email, model.Password));
+        if (user is null)
         {
             ModelState.AddModelError(string.Empty, "Invalid email or password.");
             return View(model);

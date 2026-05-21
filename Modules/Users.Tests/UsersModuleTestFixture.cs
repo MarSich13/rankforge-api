@@ -1,10 +1,12 @@
 using App.DAL.EF;
 using App.Domain;
 using App.Modules.Users;
+using App.Modules.Users.Application.Auth;
 using MediatR;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 
 namespace App.Modules.Users.Tests;
 
@@ -38,18 +40,26 @@ internal sealed class UsersModuleTestFixture : IAsyncDisposable
 
         var services = new ServiceCollection();
         services.AddSingleton(dbContext);
+        services.AddSingleton<IOptions<JwtOptions>>(Options.Create(new JwtOptions
+        {
+            Issuer = "RankForge.Tests",
+            Audience = "RankForge.Tests.Client",
+            SigningKey = "test-signing-key-with-enough-length-for-hmac",
+            AccessTokenMinutes = 30,
+            RefreshTokenDays = 14
+        }));
         services.AddUsersModule();
 
         return new UsersModuleTestFixture(connection, dbContext, services.BuildServiceProvider());
     }
 
-    public async Task<AppUser> CreateUserAsync(string role, string displayName)
+    public async Task<AppUser> CreateUserAsync(string role, string displayName, string password = "Pass.123")
     {
         var user = new AppUser
         {
             Email = $"{displayName.Replace(" ", ".", StringComparison.Ordinal).ToLowerInvariant()}-{Guid.NewGuid():N}@rankforge.test",
             DisplayName = displayName,
-            PasswordHash = "hash",
+            PasswordHash = PasswordHasher.Hash(password),
             Role = role
         };
         DbContext.AppUsers.Add(user);

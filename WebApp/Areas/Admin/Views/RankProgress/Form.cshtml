@@ -1,0 +1,35 @@
+@model WebApp.ViewModels.AdminRankProgressFormViewModel
+
+<section class="admin-shell">
+    <header>
+        <p class="eyebrow">Admin</p>
+        <h1>@(Model.Id == Guid.Empty ? "Add rank progress" : "Edit rank progress")</h1>
+        <a class="btn btn-outline-primary" asp-action="Index">Back</a>
+    </header>
+    <form method="post" class="form-grid">
+        <input asp-for="Id" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <label asp-for="StudentId"></label>
+        <select asp-for="StudentId" asp-items="Model.Students" class="form-select"></select>
+        <span asp-validation-for="StudentId" class="text-danger"></span>
+
+        <label asp-for="GameId"></label>
+        <select asp-for="GameId" asp-items="Model.Games" class="form-select"></select>
+        <span asp-validation-for="GameId" class="text-danger"></span>
+
+        <label asp-for="RankName"></label>
+        <input asp-for="RankName" class="form-control" />
+        <span asp-validation-for="RankName" class="text-danger"></span>
+
+        <label asp-for="Rating"></label>
+        <input asp-for="Rating" class="form-control" />
+        <span asp-validation-for="Rating" class="text-danger"></span>
+
+        <label asp-for="RecordedOn"></label>
+        <input asp-for="RecordedOn" class="form-control" type="date" />
+        <span asp-validation-for="RecordedOn" class="text-danger"></span>
+
+        <button class="btn btn-primary" type="submit">Save</button>
+    </form>
+</section>

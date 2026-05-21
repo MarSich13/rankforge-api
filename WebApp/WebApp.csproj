@@ -20,6 +20,7 @@
     <ProjectReference Include="..\App.DTO\App.DTO.csproj" />
     <ProjectReference Include="..\App.Resources\App.Resources.csproj" />
     <ProjectReference Include="..\Modules\Coaching\App.Modules.Coaching.csproj" />
+    <ProjectReference Include="..\Modules\Communication\App.Modules.Communication.csproj" />
     <ProjectReference Include="..\Modules\Training\App.Modules.Training.csproj" />
     <ProjectReference Include="..\Modules\Users\App.Modules.Users.csproj" />
   </ItemGroup>

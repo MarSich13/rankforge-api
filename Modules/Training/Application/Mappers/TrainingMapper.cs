@@ -38,4 +38,23 @@ internal static class TrainingMapper
             submission.Notes,
             submission.Status.ToString(),
             submission.Review?.Feedback);
+
+    public static GameplayReviewDto ToDto(this GameplayReview review) =>
+        new(
+            review.Id,
+            review.GameplaySubmissionId,
+            review.CoachId,
+            review.Coach.DisplayName,
+            review.Feedback,
+            review.ReviewVideoUrl);
+
+    public static RankProgressDto ToDto(this RankProgress progress, string culture) =>
+        new(
+            progress.Id,
+            progress.StudentId,
+            progress.GameId,
+            progress.Game.Name.Translate(culture),
+            progress.RankName,
+            progress.Rating,
+            progress.RecordedOn);
 }

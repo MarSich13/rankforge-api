@@ -4,8 +4,10 @@ using Asp.Versioning.ApiExplorer;
 using App.Contracts.DAL;
 using App.DAL.EF;
 using App.Modules.Coaching;
+using App.Modules.Communication;
 using App.Modules.Training;
 using App.Modules.Users;
+using App.Modules.Users.Application.Auth;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Localization;
@@ -29,8 +31,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddScoped<IAppUnitOfWork, AppUnitOfWork>();
 builder.Services.AddUsersModule();
 builder.Services.AddCoachingModule();
+builder.Services.AddCommunicationModule();
 builder.Services.AddTrainingModule();
-builder.Services.AddScoped<TokenService>();
 builder.Services
     .AddAuthentication(options =>
     {
