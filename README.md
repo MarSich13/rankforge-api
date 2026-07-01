@@ -1,10 +1,43 @@
-# RankForge
+# RankForge API
 
-RankForge is an ASP.NET Core project for a videogame coaching platform. It follows
-the assignment shape: domain model, formally versioned REST API v1 DTOs, Swagger, JWT/refresh tokens,
-MVC client UX, protected admin area, UI and DB translations, and a separate client.
+[![CI](https://github.com/MarSich13/rankforge-api/actions/workflows/ci.yml/badge.svg)](https://github.com/MarSich13/rankforge-api/actions/workflows/ci.yml)
+
+RankForge API is the ASP.NET Core backend for a videogame coaching platform. It supports coaching programs, lessons, training tasks, gameplay submissions and reviews, rank progress, conversations, and role-based administration.
+
+The primary frontend is available in [MarSich13/rankforge-client](https://github.com/MarSich13/rankforge-client).
+
+## Highlights
+
+- Formally versioned REST API under `/api/v1`
+- JWT authentication with refresh-token rotation
+- Student, coach, and administrator authorization rules
+- Modular monolith organised around users, coaching, training, and communication
+- MediatR request/handler flows and integration events
+- Entity Framework Core with SQLite and automatic migrations
+- Swagger/OpenAPI documentation
+- Localised MVC interface and database content
+- 30 automated xUnit tests across the BLL and application modules
+- Docker and Docker Compose deployment
+
+## Architecture
+
+```text
+WebApp
+├── API and MVC presentation
+├── Users module
+├── Coaching module
+├── Training module
+├── Communication module
+├── Application contracts and DTOs
+├── Entity Framework data access
+└── Domain model
+```
+
+The repository also contains the original course companion client in `ClientApp`. The separate React application linked above is the portfolio frontend.
 
 ## Development
+
+Requirements: .NET 8 SDK.
 
 ```powershell
 dotnet restore RankForge.sln
@@ -13,71 +46,56 @@ dotnet run --project WebApp/WebApp.csproj
 
 Open:
 
-- Backend MVC: http://127.0.0.1:5099 or the URL printed by `dotnet run`
-- Swagger: `/swagger`
-- Separate client: serve `ClientApp` from another origin, for example with Docker Compose
+- MVC application: `http://127.0.0.1:5099` or the URL printed by `dotnet run`
+- Swagger UI: `/swagger`
+- REST login: `/api/v1/auth/login`
 
-Browser login uses `/Account/Login`. REST/JWT login uses `/api/v1/auth/login`.
-API controllers are versioned with ASP.NET API versioning and URL-segment routes in the form
-`/api/v{version}/...`.
+The application applies pending EF Core migrations and seeds development data on startup.
 
-## Database migrations
-
-The app uses EF Core migrations and applies pending migrations on startup.
-
-Create a new migration after changing domain entities:
+## Tests
 
 ```powershell
-dotnet ef migrations add YourMigrationName --project App.DAL.EF/App.DAL.EF.csproj --startup-project WebApp/WebApp.csproj --output-dir Migrations
+dotnet test RankForge.sln --configuration Release
 ```
 
-Apply migrations manually if needed:
+The test suite covers business services and the users, coaching, training, and communication modules.
 
-```powershell
-dotnet ef database update --project App.DAL.EF/App.DAL.EF.csproj --startup-project WebApp/WebApp.csproj
-```
+## Demo users
 
-If you created `WebApp/rankforge.db` before migrations were added, stop the app and delete that local dev database once. The app will recreate it through migrations and seed the demo users.
+The development seed includes the following local-only accounts:
 
-Seed users:
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | `admin@rankforge.local` | `Pass.123` |
+| Coach | `coach@rankforge.local` | `Pass.123` |
+| Student | `student@rankforge.local` | `Pass.123` |
 
-- `admin@rankforge.local` / `Pass.123`
-- `coach@rankforge.local` / `Pass.123`
-- `coach2@rankforge.local` / `Pass.123`
-- `student@rankforge.local` / `Pass.123`
-- `student2@rankforge.local` / `Pass.123`
+These credentials belong to generated development data and are not production secrets.
 
-## Separate client
+## Docker
 
-The vanilla JS client in `ClientApp` uses JWT and refresh tokens, then performs full CRUD
-operations against the backend API for:
-
-- games
-- coaching programs
-- lessons
-
-```powershell
+```bash
 docker compose up --build
 ```
 
-Backend: http://localhost:8080  
-Client: http://localhost:5173
+Default local endpoints:
 
-## VPS deployment
+- API: `http://localhost:8080`
+- Course companion client: `http://localhost:5173`
 
-The course-friendly deployment flow uses a GitLab Runner installed directly on the VPS. The runner
-checks out the repository there, then deploys the backend and the separate client locally with:
-
-```bash
-docker compose -f docker-compose.vps.yml -p rankforge up --build --remove-orphans --detach
-```
-
-Set these protected CI/CD variables in GitLab before deploying from `main`:
+Production deployments must provide:
 
 - `JWT_SIGNING_KEY`
 - `CLIENT_ORIGIN`
 
-Expected production ports:
+## Live deployment
 
-- client: `80`
-- api: `8080`
+The deployed application runs on a TalTech university virtual machine. Access to the live instance and API requires an active connection to the TalTech VPN.
+
+## Commit attribution
+
+Some commits are attributed to [Artick4](https://github.com/Artick4) because the original university GitLab history uses my TalTech email address, which is linked to that GitHub account. [Artick4](https://github.com/Artick4) and [MarSich13](https://github.com/MarSich13) are both my accounts.
+
+## Validation
+
+Every push and pull request is checked with a Release build and the complete test suite through GitHub Actions.
